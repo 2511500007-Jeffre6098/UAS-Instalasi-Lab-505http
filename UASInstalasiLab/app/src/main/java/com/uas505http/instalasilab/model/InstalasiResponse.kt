@@ -11,33 +11,29 @@ data class InstalasiResponse(
 
     @SerializedName("data")
     val data: List<Instalasi>
-
-
 )
 
 data class Instalasi(
-    @SerializedName("id_instalasi")
-    val id: Int,
+    @SerializedName("no_instalasi")
+    val id: String,
 
     @SerializedName("id_mahasiswa")
-    val id_mhs: Int,
+    val id_mhs: String,
 
     @SerializedName("id_software")
-    val id_sfr: Int,
+    val id_sfwr: String,
 
     @SerializedName("nama_mahasiswa")
-    val nama: String,
+    val nm_mhs: String,
 
     @SerializedName("nama_software")
-    val software: String,
-
-    @SerializedName("created_at")
-    val date: String,
+    val nm_sfwr: String,
 
     @SerializedName("status")
-    val status: String
+    val status: String,
 
-
+    @SerializedName("created_at")
+    val created: String
 )
 
 data class InstalasiDetailResponse(
@@ -49,20 +45,4 @@ data class InstalasiDetailResponse(
 
     @SerializedName("data")
     val data: Instalasi? = null
-)
-
-data class InstalasiPostResponse(
-    @SerializedName("status")
-    val status: Boolean,
-
-    @SerializedName("message")
-    val message: String? = null,
-
-    @SerializedName("data")
-    val data: PostId? = null
-)
-
-data class PostId(
-    @SerializedName("id")
-    val id: String? = null
 )

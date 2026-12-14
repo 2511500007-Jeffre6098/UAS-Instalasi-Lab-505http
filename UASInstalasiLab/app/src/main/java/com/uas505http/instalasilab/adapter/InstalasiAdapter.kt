@@ -5,30 +5,34 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.uas505http.instalasilab.databinding.ItemInstalasiBinding
 import com.uas505http.instalasilab.model.Instalasi
+
 class InstalasiAdapter(
     private var items: List<Instalasi> = emptyList(),
     private val onItemClick: (Instalasi) -> Unit = {},
-//    private val onEdit: (Instalasi) -> Unit = {},
-//    private  val onHapus: (Instalasi) -> Unit = {}
 ) : RecyclerView.Adapter<InstalasiAdapter.ViewHolder>() {
 
-    inner class ViewHolder (
+    inner class ViewHolder(
         private val binding: ItemInstalasiBinding
     ) : RecyclerView.ViewHolder(binding.root) {
+
         fun bind(i: Instalasi) {
-            binding.tvNama.text = i.nama
-            binding.tvSoftware.text = "Software: ${i.software}"
-            binding.tvCreatedAt.text = "Dibuat: ${i.date}"
-            binding.tvStatus.text = "Status: ${i.status}"
+            binding.tvMahasiswa.text = i.nm_mhs
+            binding.tvSoftware.text = "Software: ${i.nm_sfwr}"
+            binding.tvStatus.text = i.status
+            binding.tvCreated.text = i.created
+
             binding.root.setOnClickListener { onItemClick(i) }
-//            binding.btnEdit.setOnClickListener { onEdit(i) }
-//            binding.btnHapus.setOnClickListener { onHapus(i) }
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ViewHolder {
         val binding = ItemInstalasiBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false
         )
         return ViewHolder(binding)
     }
@@ -43,5 +47,4 @@ class InstalasiAdapter(
         items = newData
         notifyDataSetChanged()
     }
-
 }
