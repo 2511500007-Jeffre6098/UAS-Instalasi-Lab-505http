@@ -46,3 +46,20 @@ data class InstalasiDetailResponse(
     @SerializedName("data")
     val data: Instalasi? = null
 )
+
+// TAMBAHAN POST: untuk POST, data = {"id": ...}, bukan list
+data class InstalasiPostResponse(
+    @SerializedName("status")
+    val status: Boolean,
+
+    @SerializedName("message")
+    val message: String? = null,
+
+    @SerializedName("data")
+    val data: InstalasiPostId? = null
+)
+
+data class InstalasiPostId(
+    @SerializedName("id")
+    val id: String? = null
+)

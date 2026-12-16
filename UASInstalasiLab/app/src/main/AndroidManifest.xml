@@ -24,5 +24,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- TAMBAHAN POST -->
+        <activity
+            android:name=".TambahInstalasiActivity"
+            android:exported="false"
+            android:label="Tambah Instalasi"
+            android:parentActivityName=".MainActivity" />
     </application>
 </manifest>

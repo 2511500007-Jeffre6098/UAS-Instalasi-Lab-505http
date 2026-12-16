@@ -1,8 +1,11 @@
 package com.uas505http.instalasilab
 
+import android.app.Activity // TAMBAHAN POST
+import android.content.Intent // TAMBAHAN POST
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts // TAMBAHAN POST
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -22,6 +25,15 @@ import com.uas505http.instalasilab.adapter.InstalasiAdapter
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var adapter: InstalasiAdapter
+
+    // TAMBAHAN POST: buka form, refresh jika form mengembalikan RESULT_OK
+    private val tambahLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            loadData()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -101,6 +113,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupActions() {
+        // TAMBAHAN POST: tombol Tambah membuka form
+        binding.btnTambah.setOnClickListener {
+            tambahLauncher.launch(
+                Intent(this, TambahInstalasiActivity::class.java)
+            )
+        }
+
         binding.btnCari.setOnClickListener {
             val keyword = binding.etSearch.text.toString().trim()
             loadData(keyword.ifEmpty { null })
