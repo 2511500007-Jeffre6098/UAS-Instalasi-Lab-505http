@@ -60,13 +60,13 @@
      android:layout_width="match_parent"
      android:layout_height="wrap_content"
      android:layout_marginTop="8dp"
-     android:hint="Jurusan ID (mis. 1 = TI, 2 = SI)">
+     android:hint="Belum Diproses atau Selesai">
     
      <com.google.android.material.textfield.TextInputEditText
      android:id="@+id/etStatus"
      android:layout_width="match_parent"
      android:layout_height="wrap_content"
-     android:inputType="number"
+     android:inputType="text"
      android:singleLine="true" />
      </com.google.android.material.textfield.TextInputLayout>
     
