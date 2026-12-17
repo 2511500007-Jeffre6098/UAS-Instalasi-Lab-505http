@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+    android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:text="Edit Form Instalasi"
+     android:textSize="20sp"
+     android:textStyle="bold" />
+    
+     <TextView
+     android:id="@+id/tvIdInfo"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:layout_marginTop="4dp"
+     android:text="ID Form: -" />
+
+    <TextView
+        android:id="@+id/tvIdDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Dibuat: " />
+
+
+    <com.google.android.material.textfield.TextInputLayout
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:layout_marginTop="16dp"
+     android:hint="Masukkan ID Mahasiswa">
+    
+     <com.google.android.material.textfield.TextInputEditText
+     android:id="@+id/etIdMhs"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:inputType="textPersonName"
+     android:singleLine="true" />
+     </com.google.android.material.textfield.TextInputLayout>
+    
+     <com.google.android.material.textfield.TextInputLayout
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:layout_marginTop="8dp"
+     android:hint="Masukkan ID Software">
+    
+     <com.google.android.material.textfield.TextInputEditText
+     android:id="@+id/etSoftware"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:inputType="number"
+     android:singleLine="true" />
+     </com.google.android.material.textfield.TextInputLayout>
+
+     <com.google.android.material.textfield.TextInputLayout
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:layout_marginTop="8dp"
+     android:hint="Jurusan ID (mis. 1 = TI, 2 = SI)">
+    
+     <com.google.android.material.textfield.TextInputEditText
+     android:id="@+id/etStatus"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:inputType="number"
+     android:singleLine="true" />
+     </com.google.android.material.textfield.TextInputLayout>
+    
+     <TextView
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:layout_marginTop="8dp"
+     android:text="Catatan: Jika anda ragu dengan ID yang dimasukkan, dianjurkan untuk melihat
+tabel terlebih dahulu" />
+
+    
+     <Button
+     android:id="@+id/btnSimpan"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:layout_marginTop="16dp"
+     android:text="UPDATE" />
+    
+     <ProgressBar
+     android:id="@+id/progressBar"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:layout_gravity="center"
+     android:layout_marginTop="16dp"
+     android:visibility="gone" />
+    
+     </LinearLayout>

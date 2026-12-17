@@ -1,11 +1,12 @@
 package com.uas505http.instalasilab
 
-import android.app.Activity // TAMBAHAN POST
-import android.content.Intent // TAMBAHAN POST
+import android.app.Activity
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts // TAMBAHAN POST
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -26,30 +27,27 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var adapter: InstalasiAdapter
 
-    // TAMBAHAN POST: buka form, refresh jika form mengembalikan RESULT_OK
-    private val tambahLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
+    private val tambahLauncher = registerForActivityResult( ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            loadData()
-        }
-    }
+        if (result.resultCode == Activity.RESULT_OK) loadData()
 
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate((layoutInflater))
         setContentView(binding.root)
-
-//        binding.btnTestConnection.setOnClickListener {
-//            cekKoneksiApi()
-//        }
 
         setupRecyclerView()
         setupActions()
         loadData()
+
+//        binding.btnTestConnection.setOnClickListener {
+//            cekKoneksiApi()
+//
+
     }
 
-//    private fun cekKoneksiApi() {
+    //    private fun cekKoneksiApi() {
 //        binding.progressBar.visibility = View.VISIBLE
 //        binding.btnTestConnection.isEnabled = false
 //        updateStatus("Status: Menghubungkan ke server.", Color.DKGRAY)
@@ -97,19 +95,17 @@ class MainActivity : AppCompatActivity() {
 //            }
 //        }
 //    }
-
-    private fun updateStatus(pesan: String, warna: Int) {
-        binding.tvConnectionStatus.text = pesan
-        binding.tvConnectionStatus.setTextColor(warna)
+    private val editLauncher = registerForActivityResult( ActivityResultContracts.StartActivityForResult() ) {
+            result -> if (result.resultCode == Activity.RESULT_OK) loadData()
     }
-
     private fun setupRecyclerView() {
         adapter = InstalasiAdapter(
             onItemClick = { instalasi -> showDetail(instalasi.id) },
+            onEdit = { instalasi -> bukaEdit(instalasi) },
+            onHapus = { instalasi -> konfirmasiHapus(instalasi) }
         )
-
-        binding.tvInstalasi.layoutManager = LinearLayoutManager(this)
-        binding.tvInstalasi.adapter = adapter
+        binding.rvInstalasi.layoutManager = LinearLayoutManager(this)
+        binding.rvInstalasi.adapter = adapter
     }
 
     private fun setupActions() {
@@ -130,7 +126,58 @@ class MainActivity : AppCompatActivity() {
             loadData()
         }
     }
+    private fun bukaEdit(i: com.uas505http.instalasilab.model.Instalasi)
+    {
+        val intent = Intent(this,
 
+            EditInstalasiActivity::class.java).apply {
+            putExtra(EditInstalasiActivity.EXTRA_ID, i.id)
+            putExtra(EditInstalasiActivity.EXTRA_DATE, i.date)
+            putExtra(EditInstalasiActivity.EXTRA_MAHASISWA, i.id_mhs)
+            putExtra(EditInstalasiActivity.EXTRA_SOFTWARE, i.id_sfwr)
+            putExtra(EditInstalasiActivity.EXTRA_STATUS, i.status)
+        }
+        editLauncher.launch(intent)
+    }
+    private fun konfirmasiHapus(i: com.uas505http.instalasilab.model.Instalasi) {
+        AlertDialog.Builder(this).setTitle("Hapus?").setMessage("Yakin ingin menghapus?\n" +
+                "No Instalasi: ${i.id}\n" +
+                "Mahasiswa: ${i.nm_mhs}\n" +
+                "Software: (${i.nm_sfwr})?\n\n" +
+                "Tindakan tidak bisa dibatalkan.").setPositiveButton("Hapus") { _, _ -> hapus(i.id) }.setNegativeButton("Batal", null).show()
+    }
+
+    private fun hapus(id: String) {
+        lifecycleScope.launch {
+            try {
+                val response = withContext(Dispatchers.IO) {
+                    ApiConfig.getApiService().deleteInstalasi(id)
+                }
+                if (response.isSuccessful && response.body()?.status ==
+
+                    true) {
+
+                    Toast.makeText(this@MainActivity, "Berhasil Dihapus",
+                        Toast.LENGTH_SHORT).show()
+                    loadData()
+                } else {
+                    val code = response.code()
+                    val msg = if (response.body() != null) {
+                        response.body()?.message ?: response.message()
+                    } else {
+                        parseErrorMessage(response)
+                    }
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Gagal Menghapus ($code): $msg",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@MainActivity, "Gagal Menghapus (${e.localizedMessage})", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     private fun loadData(keyword: String? = null) {
         binding.progressBar.visibility = View.VISIBLE
         binding.tvEmpty.visibility = View.GONE
@@ -217,7 +264,7 @@ class MainActivity : AppCompatActivity() {
                                 "ID: ${i.id}\n" +
                                         "Software: ${i.nm_sfwr}\n" +
                                         "Status: ${i.status}\n" +
-                                        "Created At: ${i.created}"
+                                        "Created At: ${i.date}"
                             )
                             .setPositiveButton("Tutup", null)
                             .show()
@@ -243,6 +290,18 @@ class MainActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+        }
+    }
+
+    private fun parseErrorMessage(response: Response<*>): String {
+        return try {
+            val raw = response.errorBody()?.string()
+
+            if (raw.isNullOrEmpty()) return response.message()
+
+            JSONObject(raw).optString("message", response.message())
+        } catch (_: Exception) {
+            response.message()
         }
     }
 }
