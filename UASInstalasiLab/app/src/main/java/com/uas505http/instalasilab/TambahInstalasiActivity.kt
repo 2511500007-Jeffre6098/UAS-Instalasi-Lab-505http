@@ -51,10 +51,15 @@ class TambahInstalasiActivity : AppCompatActivity() {
     private fun simpan() {
         val idMahasiswa = binding.etIdMahasiswa.text.toString().trim()
         val idSoftware = binding.etIdSoftware.text.toString().trim()
+        val status = binding.etStatus.text.toString().trim()
 
         // 1. Validasi client-side (sebelum request)
-        if (idMahasiswa.isEmpty() || idSoftware.isEmpty()) {
-            Toast.makeText(this, "Lengkapi ID Mahasiswa dan ID Software", Toast.LENGTH_SHORT).show()
+        if (idMahasiswa.isEmpty() || idSoftware.isEmpty() || status.isEmpty()) {
+            Toast.makeText(
+                this,
+                "Lengkapi ID Mahasiswa, ID Software, dan Status",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
         if (idMahasiswa.toIntOrNull() == null) {
@@ -75,7 +80,8 @@ class TambahInstalasiActivity : AppCompatActivity() {
             try {
                 val body = mapOf(
                     "id_mahasiswa" to idMahasiswa,
-                    "id_software" to idSoftware
+                    "id_software" to idSoftware,
+                    "status" to status
                 )
 
                 val response = withContext(Dispatchers.IO) {
@@ -83,7 +89,11 @@ class TambahInstalasiActivity : AppCompatActivity() {
                 }
 
                 if (response.isSuccessful && response.body()?.status == true) {
-                    Toast.makeText(this@TambahInstalasiActivity, "Tersimpan", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@TambahInstalasiActivity,
+                        "Tersimpan",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     setResult(RESULT_OK) // pemicu refresh di MainActivity
                     finish()
                 } else {
@@ -100,13 +110,29 @@ class TambahInstalasiActivity : AppCompatActivity() {
                     ).show()
                 }
             } catch (e: SocketTimeoutException) {
-                Toast.makeText(this@TambahInstalasiActivity, "Timeout, periksa IP & port server", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@TambahInstalasiActivity,
+                    "Timeout, periksa IP & port server",
+                    Toast.LENGTH_LONG
+                ).show()
             } catch (e: IOException) {
-                Toast.makeText(this@TambahInstalasiActivity, "Gagal terhubung (${e.localizedMessage})", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@TambahInstalasiActivity,
+                    "Gagal terhubung (${e.localizedMessage})",
+                    Toast.LENGTH_LONG
+                ).show()
             } catch (e: HttpException) {
-                Toast.makeText(this@TambahInstalasiActivity, "Kesalahan HTTP (${e.code()})", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@TambahInstalasiActivity,
+                    "Kesalahan HTTP (${e.code()})",
+                    Toast.LENGTH_LONG
+                ).show()
             } catch (e: Exception) {
-                Toast.makeText(this@TambahInstalasiActivity, "Terjadi kesalahan (${e.localizedMessage})", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@TambahInstalasiActivity,
+                    "Terjadi kesalahan (${e.localizedMessage})",
+                    Toast.LENGTH_LONG
+                ).show()
             } finally {
                 binding.btnSimpan.isEnabled = true
                 binding.btnSimpan.text = "SIMPAN"
