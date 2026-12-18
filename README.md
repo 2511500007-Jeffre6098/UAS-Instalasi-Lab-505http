@@ -45,7 +45,7 @@ Instalasi lab
 </ul>
 
 <h3>Link Repository UTS (REST API)</h3>
-Link: https://github.com/2511500055-dev/uts-instalasi-lab
+Link: https://github.com/2511500055-dev/uts-instalasi-lab <br>
 Endpoint utama yang dipakai: api/instalasi.php
 
 <h3>Tabel Mapping Field API</h3>
@@ -87,18 +87,18 @@ Endpoint utama yang dipakai: api/instalasi.php
 </table>
 
 <h3>BASEURL dan Perangkat yang Digunakan</h3>
-BASEURL (menyesuaikan):
-http://192.168.100.102/pdcs-uts/uts-instalasi-lab/api/
-http://192.168.100.86/pdcs-uts/uts-instalasi-lab/api/
-http:/172.26.219.7/uts-instalasi-lab/api/
+BASEURL (menyesuaikan): <br>
+http://192.168.100.102/pdcs-uts/uts-instalasi-lab/api/ <br>
+http://192.168.100.86/pdcs-uts/uts-instalasi-lab/api/ <br>
+http:/172.26.219.7/uts-instalasi-lab/api/ <br>
 
-Perangkat:
-Emulator
+Perangkat: <br>
+Emulator <br>
 
-IP (menyesuaikan):
-192.168.100.102
-192.168.100.86
-172.26.219.7
+IP (menyesuaikan): <br>
+192.168.100.102 <br>
+192.168.100.86 <br>
+172.26.219.7 <br>
 
 <h3>Cara Menjalankan</h3>
 
