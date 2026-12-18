@@ -90,7 +90,7 @@ Endpoint utama yang dipakai: api/instalasi.php
 BASEURL (menyesuaikan): <br>
 http://192.168.100.102/pdcs-uts/uts-instalasi-lab/api/ <br>
 http://192.168.100.86/pdcs-uts/uts-instalasi-lab/api/ <br>
-http:/172.26.219.7/uts-instalasi-lab/api/ <br>
+http:/172.26.219.7/uts-instalasi-lab/api/ <br><br>
 
 Perangkat: <br>
 Emulator <br>
