@@ -128,7 +128,7 @@ IP (menyesuaikan): <br>
         konfigurasi server Laragon.
     </li>
     <li>
-        Setelah konfigurasi selesai, klik tombol <strong>Run App</strong>
+        Setelah konfigurasi selesai, klik tombol Run App
         di Android Studio untuk menjalankan aplikasi.
     </li>
     <li>
