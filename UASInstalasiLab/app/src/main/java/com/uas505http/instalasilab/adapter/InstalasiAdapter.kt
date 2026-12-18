@@ -9,6 +9,8 @@ import com.uas505http.instalasilab.model.Instalasi
 class InstalasiAdapter(
     private var items: List<Instalasi> = emptyList(),
     private val onItemClick: (Instalasi) -> Unit = {},
+    private val onEdit: (Instalasi) -> Unit = {},
+    private val onHapus: (Instalasi) -> Unit = {}
 ) : RecyclerView.Adapter<InstalasiAdapter.ViewHolder>() {
 
     inner class ViewHolder(
@@ -18,10 +20,12 @@ class InstalasiAdapter(
         fun bind(i: Instalasi) {
             binding.tvMahasiswa.text = i.nm_mhs
             binding.tvSoftware.text = "Software: ${i.nm_sfwr}"
-            binding.tvStatus.text = i.status
-            binding.tvCreated.text = i.created
+            binding.tvStatus.text = "Status: ${i.status}"
+            binding.tvCreated.text = i.date
 
             binding.root.setOnClickListener { onItemClick(i) }
+            binding.btnEdit.setOnClickListener { onEdit(i) }
+            binding.btnHapus.setOnClickListener { onHapus(i) }
         }
     }
 

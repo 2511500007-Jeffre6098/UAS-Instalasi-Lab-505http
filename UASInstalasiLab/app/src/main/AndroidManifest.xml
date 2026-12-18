@@ -31,5 +31,10 @@
             android:exported="false"
             android:label="Tambah Instalasi"
             android:parentActivityName=".MainActivity" />
-    </application>
+    <activity
+        android:name=".EditInstalasiActivity"
+        android:exported="false"
+        android:label="Edit Instalasi"
+        android:parentActivityName=".MainActivity" />
+</application>
 </manifest>

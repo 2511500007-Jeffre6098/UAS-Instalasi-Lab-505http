@@ -33,7 +33,7 @@ data class Instalasi(
     val status: String,
 
     @SerializedName("created_at")
-    val created: String
+    val date: String
 )
 
 data class InstalasiDetailResponse(
