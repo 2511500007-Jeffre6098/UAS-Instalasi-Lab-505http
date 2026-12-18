@@ -198,6 +198,7 @@ class MainActivity : AppCompatActivity() {
                     binding.tvHeader.text = "Data Instalasi (${list.size})"
 
                     if (list.isEmpty()) {
+                        adapter.updateData(emptyList())
                         binding.tvEmpty.visibility = View.VISIBLE
                         binding.tvEmpty.text =
                             if (keyword.isNullOrEmpty()) {
@@ -216,6 +217,7 @@ class MainActivity : AppCompatActivity() {
                         Toast.LENGTH_SHORT
                     ).show()
 
+                    adapter.updateData(emptyList())
                     binding.tvEmpty.visibility = View.VISIBLE
                     binding.tvEmpty.text =
                         "Gagal memuat (HTTP ${response.code()})"
