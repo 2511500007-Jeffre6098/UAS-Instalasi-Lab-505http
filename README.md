@@ -15,7 +15,6 @@ Instalasi lab
             <li>Membuat ApiInterface</li>
         </ul>
     </li>
-
     <li>
         <strong>Widya Serena Mulyaputeri [2511500020]</strong>
         <p>Tugas:</p>
@@ -25,7 +24,6 @@ Instalasi lab
             <li>Membuat Get Search</li>
         </ul>
     </li>
-
     <li>
         <strong>Aditya Ihsani Wijaya [2511500055]</strong>
         <p>Tugas:</p>
@@ -34,7 +32,6 @@ Instalasi lab
             <li>Membuat POST dan error handling</li>
         </ul>
     </li>
-
     <li>
         <strong>Monika Aldesia Plaron [2511500030]</strong>
         <p>Tugas:</p>
@@ -110,37 +107,30 @@ IP (menyesuaikan):
         Buka Laragon, kemudian nyalakan server dengan menekan tombol
         Start All untuk menjalankan Apache dan MySQL.
     </li>
-
     <li>
         Buka Android Studio, lalu pilih dan buka folder project aplikasi
         yang ingin dijalankan.
     </li>
-
     <li>
         Buka Command Prompt (CMD), kemudian ketik perintah
         ipconfig untuk mengecek alamat IP yang digunakan.
     </li>
-
     <li>
         Cari bagian IPv4 Address pada koneksi jaringan
         yang sedang digunakan, lalu catat alamat IP tersebut.
     </li>
-
     <li>
         Buka file konfigurasi API di Android Studio, kemudian sesuaikan
         Base URL dengan alamat IP yang telah diperoleh.
     </li>
-
     <li>
         Pastikan alamat IP dan port pada Base URL sudah sesuai dengan
         konfigurasi server Laragon.
     </li>
-
     <li>
         Setelah konfigurasi selesai, klik tombol <strong>Run App</strong>
         di Android Studio untuk menjalankan aplikasi.
     </li>
-
     <li>
         Tunggu hingga proses instalasi selesai, kemudian aplikasi akan
         terbuka dan siap digunakan.
