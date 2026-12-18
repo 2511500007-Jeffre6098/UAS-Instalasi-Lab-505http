@@ -38,3 +38,6 @@
         </tr>
     </tbody>
 </table>
+
+<h3>Penjelasan Error 404</h3>
+Error 404 terjadi karena data yang dicari tidak ditemukan di server.
