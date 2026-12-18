@@ -261,7 +261,7 @@ class MainActivity : AppCompatActivity() {
                         AlertDialog.Builder(this@MainActivity)
                             .setTitle(i.nm_mhs)
                             .setMessage(
-                                "ID: ${i.id}\n" +
+                                "No Instalasi: ${i.id}\n" +
                                         "Software: ${i.nm_sfwr}\n" +
                                         "Status: ${i.status}\n" +
                                         "Created At: ${i.date}"

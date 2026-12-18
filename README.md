@@ -23,19 +23,18 @@
         <tr>
             <td>Field unik</td>
             <td>
-                Tidak boleh duplikat dan dapat
-                digunakan untuk pengujian error 409.
+                Tidak boleh duplikat
             </td>
             <td>no_instalasi</td>
         </tr>
         <tr>
             <td>Field FK</td>
             <td>
-                Dikirim sebagai id_software yang mengacu pada
-                tabel software, kemudian ditampilkan sebagai nama_software
+                Dikirim sebagai id_software dan id_mahasiswa yang mengacu pada
+                tabel software dan tabel mahasiswa, kemudian ditampilkan sebagai nama_software dan nama_mahasiswa
                 melalui JOIN.
             </td>
-            <td>id_software</td>
+            <td>id_software + id_mahasiswa</td>
         </tr>
     </tbody>
 </table>

@@ -11,7 +11,7 @@ object ApiConfig {
 // http://192.168.100.86/pdcs-uts/uts-instalasi-lab/api/
 // http://192.168.100.102/pdcs-uts/uts-instalasi-lab/api/
 
-    private const val BASE_URL = "http://192.168.100.86/pdcs-uts/uts-instalasi-lab/api/"
+    private const val BASE_URL = "http://192.168.100.102/pdcs-uts/uts-instalasi-lab/api/"
 
     fun getApiService(): ApiInterface {
         val loggingInterceptor = HttpLoggingInterceptor().apply {
