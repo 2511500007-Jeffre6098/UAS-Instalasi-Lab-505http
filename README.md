@@ -8,7 +8,7 @@
         <tr>
             <th>Peran Field</th>
             <th>Maksud</th>
-            <th>Contoh pada API Instalasi</th>
+            <th>API Instalasi</th>
         </tr>
     </thead>
     <tbody>
