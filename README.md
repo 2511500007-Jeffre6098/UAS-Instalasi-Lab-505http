@@ -16,14 +16,14 @@
             <td>Field utama (teks)</td>
             <td>
                 Ditampilkan paling menonjol sebagai informasi
-                utama pada daftar instalasi.
+                utama pada daftar instalasi. Didapatkan dari hasil JOIN dengan tabel mahasiswa
             </td>
             <td>nama_mahasiswa</td>
         </tr>
         <tr>
             <td>Field unik</td>
             <td>
-                Tidak boleh duplikat
+                Tidak duplikat dan increment sehingga ketika menambahkan data instalasi akan otomatis berbeda
             </td>
             <td>no_instalasi</td>
         </tr>
