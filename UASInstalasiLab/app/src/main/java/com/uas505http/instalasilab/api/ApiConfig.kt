@@ -13,22 +13,27 @@ object ApiConfig {
 
     private const val BASE_URL = "http://192.168.100.102/pdcs-uts/uts-instalasi-lab/api/"
 
+    //Logging || Debugging
     fun getApiService(): ApiInterface {
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
         }
+
+        //mekanisme logging
         val client = OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .build()
 
+        //Coverter
         val retrofit = Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .client(client)
             .build()
 
+        //Apiservice
         return retrofit.create(ApiInterface::class.java)
     }
 }
